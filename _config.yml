@@ -1,0 +1,18 @@
+
+title: LexCode by Vaibhav
+description: Law, Technology, Society and Thought
+url: "https://lexcodebyvaibhav.github.io"
+baseurl: ""
+author: Vaibhav Chandrakar
+
+markdown: kramdown
+timezone: Asia/Kolkata
+
+permalink: /publications/:year-:month-:day-:title.html
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: article
