@@ -1,0 +1,433 @@
+/* This is a CSS comment. Put your CSS styling below this line */
+/* ==========================================================
+   lexcode by vaibhav — styles.css
+   Concept: a law book meets a code editor.
+   Ink + paper base, oxblood (law-book binding) for emphasis,
+   teal (terminal) for interaction. One memorable element:
+   the large § behind the hero.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;500;600&display=swap");
+
+/* ---------- Tokens ---------- */
+:root {
+    --ink: #16202e;
+    --paper: #f6f7f5;
+    --paper-deep: #eceeea;
+    --rule: #d3d8d3;
+    --muted: #4f5a68;
+    --oxblood: #7b2332;
+    --teal: #1f6f6b;
+    --teal-dark: #17544f;
+
+    --font-display: "Fraunces", "Georgia", "Times New Roman", serif;
+    --font-body: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    /* Type scale (roughly 1.25) */
+    --step-0: 1.0625rem;
+    --step-1: 1.3rem;
+    --step-2: 1.65rem;
+    --step-3: 2.1rem;
+    --step-4: clamp(2.6rem, 6vw, 4.4rem);
+
+    --content: 62rem;
+    --gutter: clamp(1.25rem, 5vw, 2rem);
+    --header-h: 4.5rem;
+}
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 0.6em;
+    letter-spacing: -0.01em;
+}
+
+p {
+    margin: 0 0 1.1em;
+    max-width: 62ch;
+}
+
+a {
+    color: var(--teal);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    color: var(--teal-dark);
+}
+
+:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ---------- Header & navigation ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    min-height: var(--header-h);
+    padding: 0.6rem max(var(--gutter), calc((100% - var(--content)) / 2));
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+}
+
+header h1 {
+    margin: 0;
+    font-size: var(--step-1);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+}
+
+nav a,
+.dropdown summary {
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.35rem 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+nav a:hover,
+.dropdown summary:hover,
+.dropdown[open] summary {
+    color: var(--oxblood);
+    border-bottom-color: var(--oxblood);
+}
+
+/* Topics dropdown (built on <details>) */
+.dropdown {
+    position: relative;
+}
+
+.dropdown summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown summary::after {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.dropdown[open] summary::after {
+    transform: translateY(1px) rotate(225deg);
+}
+
+.dropdown-content {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: 0;
+    min-width: 15rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0.4rem 0;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--oxblood);
+    box-shadow: 0 12px 28px rgba(22, 32, 46, 0.12);
+}
+
+.dropdown-content a {
+    padding: 0.55rem 1.1rem;
+    border-bottom: none;
+}
+
+.dropdown-content a:hover {
+    background: var(--paper-deep);
+}
+
+/* ---------- Sections ---------- */
+main > section {
+    padding: clamp(3rem, 8vw, 5.5rem)
+        max(var(--gutter), calc((100% - var(--content)) / 2));
+}
+
+main > section + section:not(.hero) {
+    border-top: 1px solid var(--rule);
+}
+
+main > section > h2 {
+    font-size: var(--step-3);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Hero ---------- */
+main > section.hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+    padding-top: clamp(4rem, 12vw, 8rem);
+    padding-bottom: clamp(4rem, 12vw, 8rem);
+}
+
+/* The one memorable element: a section sign behind the headline */
+main > section.hero::before {
+    content: "\00A7";
+    position: absolute;
+    right: max(var(--gutter), calc((100% - var(--content)) / 2));
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(14rem, 38vw, 30rem);
+    line-height: 1;
+    color: rgba(246, 247, 245, 0.06);
+    pointer-events: none;
+    user-select: none;
+}
+
+.hero > * {
+    position: relative;
+}
+
+.hero > p:first-child {
+    margin-bottom: 1.5rem;
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--oxblood);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #c9cfd6;
+}
+
+.hero h2 {
+    max-width: 14ch;
+    margin-bottom: 0.5em;
+    padding: 0;
+    font-size: var(--step-4);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+}
+
+.hero p {
+    max-width: 46ch;
+}
+
+.hero > p:nth-of-type(2) {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: #dfe3e8;
+    margin-bottom: 2rem;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    background: var(--oxblood);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--oxblood);
+    border-radius: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button:hover {
+    background: transparent;
+    color: var(--oxblood);
+}
+
+.hero .button:hover {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+}
+
+/* ---------- About ---------- */
+#about img {
+    width: 100%;
+    max-height: 22rem;
+    object-fit: cover;
+    margin-bottom: 2.5rem;
+    border-bottom: 4px solid var(--oxblood);
+}
+
+#about h3 {
+    font-size: var(--step-2);
+}
+
+#about p strong {
+    color: var(--oxblood);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+}
+
+/* ---------- Articles (blogs, journals, topics) ---------- */
+.articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 2.5rem 2rem;
+}
+
+article {
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+}
+
+article h3 {
+    font-size: var(--step-2);
+}
+
+article p {
+    margin-bottom: 0;
+    color: var(--muted);
+}
+
+/* A single journal entry shouldn't stretch across the page */
+#journals article {
+    max-width: 30rem;
+}
+
+/* ---------- Topics ---------- */
+#topics {
+    background: var(--paper-deep);
+}
+
+#topics > p {
+    margin-bottom: 2.5rem;
+    color: var(--muted);
+}
+
+/* Highlight the topic chosen from the dropdown */
+#topics article:target {
+    border-top-color: var(--oxblood);
+    border-top-width: 4px;
+}
+
+#topics article:target h3 {
+    color: var(--oxblood);
+}
+
+/* ---------- Contact ---------- */
+#contact {
+    text-align: left;
+}
+
+#contact .button {
+    margin-bottom: 1.25rem;
+}
+
+#contact .button + p {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    padding: 2.5rem max(var(--gutter), calc((100% - var(--content)) / 2));
+    background: var(--ink);
+    color: #c9cfd6;
+    font-size: 0.9rem;
+}
+
+footer p {
+    max-width: none;
+    margin: 0 0 0.4rem;
+}
+
+footer p:last-child {
+    margin-bottom: 0;
+    color: #8f99a6;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 40rem) {
+    header {
+        position: static; /* a tall wrapped nav shouldn't eat the screen */
+    }
+
+    html {
+        scroll-padding-top: 1rem;
+    }
+
+    nav {
+        gap: 0.25rem 1.1rem;
+    }
+
+    .dropdown-content {
+        position: static;
+        margin-top: 0.5rem;
+        box-shadow: none;
+    }
+
+    main > section.hero::before {
+        opacity: 0.7;
+        right: -2rem;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
