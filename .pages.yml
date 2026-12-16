@@ -1,0 +1,60 @@
+
+media:
+  input: images
+  output: /images
+
+content:
+  - name: publications
+    label: Publications
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+
+    fields:
+
+      - name: title
+        label: Publication Title
+        type: string
+        required: true
+
+      - name: author
+        label: Author
+        type: string
+        default: Vaibhav Chandrakar
+
+      - name: kind
+        label: Publication Type
+        type: select
+        required: true
+        options:
+          values:
+            - Article
+            - Blog
+            - Journal
+
+      - name: topic
+        label: Topic Category
+        type: select
+        required: true
+        options:
+          values:
+            - Law & Justice
+            - Technology & AI
+            - Policy & Governance
+            - Society & Education
+            - History & Philosophy
+            - Miscellaneous
+
+      - name: description
+        label: Short Description
+        type: text
+        required: true
+
+      - name: cover
+        label: Cover Image
+        type: image
+
+      - name: body
+        label: Publication Content
+        type: rich-text
+        required: true
